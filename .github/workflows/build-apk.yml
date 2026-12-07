@@ -13,14 +13,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract zip if present
+     - name: Extract zip if present
         run: |
           if [ -f "TurkiyeRadyo.zip" ]; then
             unzip -q -o TurkiyeRadyo.zip -d extracted_repo
             if [ -d "extracted_repo/TurkiyeRadyo" ]; then
-              cp -rn extracted_repo/TurkiyeRadyo/. .
+              cp -rf extracted_repo/TurkiyeRadyo/. .
             else
-              cp -rn extracted_repo/. .
+              cp -rf extracted_repo/. .
             fi
           fi
 
