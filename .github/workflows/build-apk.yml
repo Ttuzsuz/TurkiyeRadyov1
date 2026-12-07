@@ -13,7 +13,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-     - name: Extract zip if present
+      - name: Extract zip if present
         run: |
           if [ -f "TurkiyeRadyo.zip" ]; then
             unzip -q -o TurkiyeRadyo.zip -d extracted_repo
@@ -30,6 +30,9 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Install Gradle & generate wrapper if missing
         run: |
           if [ ! -f "./gradlew" ]; then
@@ -43,8 +46,7 @@ jobs:
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
-        if: always()
+        if: success()
         with:
           name: TurkiyeRadyo-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: ignore
